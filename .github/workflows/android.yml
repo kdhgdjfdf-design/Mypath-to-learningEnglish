@@ -51,6 +51,9 @@ jobs:
             if [ -d "$dir" ]; then cp -R "$dir" "www/$dir"; fi
           done
 
+      - name: Bundle Android application and native plugin
+        run: npm run build:android
+
       - name: Add Android platform
         run: npx cap add android
 
