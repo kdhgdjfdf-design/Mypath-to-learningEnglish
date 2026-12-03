@@ -36,10 +36,10 @@ jobs:
           from pathlib import Path
           import re
           html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>", html, re.I)
+          scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, re.I)
           if not scripts:
               raise SystemExit("No inline application script found in index.html")
-          Path("/tmp/app.js").write_text("\\n".join(scripts), encoding="utf-8")
+          Path("/tmp/app.js").write_text("\n".join(scripts), encoding="utf-8")
           PY
           node --check /tmp/app.js
 
@@ -58,7 +58,7 @@ jobs:
       - name: Configure Android speech permissions
         run: |
           MAN=android/app/src/main/AndroidManifest.xml
-          grep -q 'android.permission.RECORD_AUDIO' "$MAN" || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.RECORD_AUDIO" />\\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\\n    <queries>\\n        <intent>\\n            <action android:name="android.speech.RecognitionService" />\\n        </intent>\\n    </queries>\\n</manifest>#' "$MAN"
+          grep -q 'android.permission.RECORD_AUDIO' "$MAN" || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <queries>\n        <intent>\n            <action android:name="android.speech.RecognitionService" />\n        </intent>\n    </queries>\n</manifest>#' "$MAN"
 
       - name: Sync Capacitor plugins and assets
         run: npx cap sync android
